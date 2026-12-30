@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Mangiare asiatico vicino ai musei</title>
+<meta name="description" content="Ristoranti e pasticcerie asiatiche entro 1 km dalle attrazioni di Milano.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#b3141f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Asiatico MI">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header><div class="w">
+  <h1>Mangiare asiatico <span>vicino ai musei di Milano</span></h1>
+  <p id="offline" role="status" hidden>Sei offline: classifiche e mappa funzionano, i link a Google Maps no.</p>
+</div></header>
+
+<main>
+  <section id="v-vicino" class="view">
+    <div class="bar"><div class="w"><label for="att">Dove vai?</label><select id="att"></select></div></div>
+    <div class="w">
+      <div class="filters">
+        <label>Tipologia<select id="tip"></select></label>
+        <label>Giorno<select id="day"><option value="">Qualsiasi</option><option value="f">Lun–ven</option><option value="s">Sabato</option><option value="d">Domenica</option></select></label>
+        <label>Ordina per<select id="ord"><option value="c">Voto e prezzo</option><option value="v">Voto</option><option value="p">Prezzo</option><option value="m">Distanza</option></select></label>
+        <label class="ck"><input type="checkbox" id="four">Aperti fino alle 16</label>
+      </div>
+      <div class="main">
+        <div class="mapbox"><svg id="map" role="group" aria-label="Mappa dei posti entro 1 km"></svg><p id="show"></p></div>
+        <div><h2 id="ttl"></h2><p class="m" id="cnt" role="status"></p><div id="list"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-consigli" class="view" hidden><div class="w">
+    <h2>I sei da provare per primi</h2>
+    <p class="note">Voto alto, abbastanza recensioni e spesa contenuta. I primi tre sono aperti oltre le 16, almeno in alcuni giorni.</p>
+    <div id="picks"></div>
+  </div></section>
+
+  <section id="v-attrazioni" class="view" hidden><div class="w">
+    <h2>Il migliore vicino a ogni attrazione</h2>
+    <p class="note">Tocca un'attrazione per vederla sulla mappa.</p>
+    <div id="tab"></div>
+  </div></section>
+
+  <section id="v-altro" class="view" hidden><div class="w">
+    <div id="install" class="box" hidden><h2>Installa l'app</h2><p id="how"></p><button id="add" class="btn" hidden>Installa</button></div>
+    <h2>Buoni, ma lontani da ogni attrazione</h2>
+    <p class="note">Oltre 1 km in linea d'aria da tutte le attrazioni.</p>
+    <div id="far"></div>
+    <h2 class="gap">Come leggere i dati</h2>
+    <p><b>Classifica.</b> "Voto e prezzo" corregge il voto quando le recensioni sono poche e toglie 0,1 punti per ogni fascia di prezzo (1–10 €, 10–20 €, 20–30 €, oltre). Se il prezzo manca, usa la fascia 10–20 €.</p>
+    <p><b>Fila e punti forti.</b> Vengono dai riassunti delle recensioni di Google e, per otto posti, anche dalle recensioni in evidenza. "Nessun dato" non vuol dire che non ci sia fila.</p>
+    <p><b>Esclusi.</b> Aangan e Kanpai aprono solo a cena. Muud risulta chiuso temporaneamente.</p>
+    <p><b>Data.</b> Orari, voti e prezzi letti su Google Maps il <span id="date"></span>. Non si aggiornano da soli: durante le feste conviene ricontrollare.</p>
+    <p><b>Offline.</b> <span id="ready">Copia offline non ancora pronta.</span></p>
+  </div></section>
+  <noscript><p class="w">Questa app ha bisogno di JavaScript.</p></noscript>
+</main>
+
+<nav aria-label="Sezioni">
+  <a href="#vicino"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11.5A7 7 0 0 0 5 9.500C5 14.700 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Vicino a</a>
+  <a href="#consigli"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-6 8.500V21H9v-1.500A9 9 0 0 1 3 11zM8 8 18 2M11 8l9-4"/></svg>Consigliati</a>
+  <a href="#attrazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-6 9 6zM5 9v9M10 9v9M14 9v9M19 9v9M3 21h18M3 18h18"/></svg>Attrazioni</a>
+  <a href="#altro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/></svg>Altro</a>
+</nav>
+<script src="app.js"></script>
+</body>
+</html>
